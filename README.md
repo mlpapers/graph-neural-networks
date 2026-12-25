@@ -133,12 +133,15 @@ tags:
 
 ## Self-supervised objectives
 
+What does the encoder learn from node features, edges or both? A linear probe tests a frozen representation. Full fine-tuning also lets the encoder adapt to the downstream labels.
+
 - **Deep Graph Infomax** - Trains a discriminator to distinguish real node-graph-summary pairs from corrupted pairs, providing a mutual-information-inspired objective for unsupervised node representations. [Veličković et al. 2019](<https://arxiv.org/abs/1809.10341> "Deep Graph Infomax; ICLR").
 - **GraphCL** - Learns graph representations by contrasting augmented views; studies node dropping, edge perturbation, attribute masking, and subgraph sampling as task-dependent augmentation choices. [You et al. 2020](<https://arxiv.org/abs/2010.13902> "Graph Contrastive Learning with Augmentations; NeurIPS").
 - **GRACE** - Contrasts node representations across two graph views formed by corrupting structure and attributes. Encourages agreement for the same node while contrasting other nodes. [Zhu et al. 2020](<https://arxiv.org/abs/2006.04131> "Deep Graph Contrastive Representation Learning; arXiv").
 - **GraphMAE** - Masks node features and reconstructs them with a graph autoencoder using scaled cosine error. The pretraining target is feature reconstruction rather than adjacency reconstruction. [Hou et al. 2022](<https://arxiv.org/abs/2205.10803> "GraphMAE: Self-Supervised Masked Graph Autoencoders; KDD").
     - **GraphMAE2** - Extends masked feature reconstruction with multiple randomly re-masked decoding views and latent representation prediction. Regularizes reconstruction in both feature and embedding spaces. [Hou et al. 2023](<https://arxiv.org/abs/2304.04779> "GraphMAE2: A Decoding-Enhanced Masked Self-Supervised Graph Learner; WWW").
 - **BGRL** - Learns node representations by predicting a target encoder's output across augmented graph views. Uses a bootstrap objective without explicit negative pairs. [Thakoor et al. 2022](<https://arxiv.org/abs/2102.06514> "Large-Scale Representation Learning on Graphs via Bootstrapping; ICLR").
+- **Graph pretraining** - Across 12 transductive node tasks and four backbones, GraphMAE outscored tuned supervision in 15 of 48 comparisons with linear probes and 37 after full fine-tuning. GrASP reconstructed edges, features and degrees. It ranked first on average for each backbone. [Eremeev et al. 2026](<https://arxiv.org/abs/2612.02140v1> "Benchmarking Graph Self-Supervised Learning for Node-Level Tasks: Insights and a Strong Baseline; NeurIPS"); [code](<https://github.com/yandex-research/grasp>).
 
 ## Transfer across graphs
 
