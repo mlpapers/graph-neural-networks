@@ -9,6 +9,8 @@ tags:
 
 # Graph Neural Networks
 
+A prediction can concern a node, a missing edge or an entire graph. The architectures below differ in which neighbors exchange information, how far signals travel and which graph structures remain distinguishable after aggregation.
+
 ## Foundations
 
 - **The Graph Neural Network Model** - Learns node states from graph structure and attributes through recurrent updates; the original formulation uses a contraction condition to obtain a unique fixed point. [Scarselli et al. 2009](<https://usiena-air.unisi.it/handle/11365/26421> "The Graph Neural Network Model; IEEE TNN").
